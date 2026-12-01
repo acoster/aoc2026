@@ -1,0 +1,6 @@
+# C++23 standard
+build --cxxopt=-std=c++23
+build --host_cxxopt=-std=c++23
+
+# Show test output on failures
+test --test_output=errors

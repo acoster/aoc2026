@@ -1,0 +1,67 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library", "cc_test")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "answer",
+    hdrs = ["answer.h"],
+    deps = [
+        "@abseil-cpp//absl/strings",
+    ],
+)
+
+cc_test(
+    name = "answer_test",
+    size = "small",
+    srcs = ["answer_test.cc"],
+    deps = [
+        ":answer",
+        "@abseil-cpp//absl/log:absl_check",
+    ],
+)
+
+cc_library(
+    name = "runner",
+    srcs = ["runner.cc"],
+    hdrs = ["runner.h"],
+    deps = [
+        ":answer",
+        "@abseil-cpp//absl/flags:flag",
+        "@abseil-cpp//absl/flags:parse",
+        "@abseil-cpp//absl/strings",
+        "@abseil-cpp//absl/strings:str_format",
+        "@abseil-cpp//absl/time",
+    ],
+)
+
+cc_library(
+    name = "p01_lib",
+    srcs = ["p01.cc"],
+    hdrs = ["p01.h"],
+    deps = [
+        ":answer",
+        "@abseil-cpp//absl/container:flat_hash_map",
+        "@abseil-cpp//absl/log:absl_check",
+        "@abseil-cpp//absl/strings",
+    ],
+)
+
+cc_binary(
+    name = "p01",
+    srcs = ["p01_main.cc"],
+    deps = [
+        ":p01_lib",
+        ":runner",
+    ],
+)
+
+cc_test(
+    name = "p01_test",
+    size = "small",
+    srcs = ["p01_test.cc"],
+    deps = [
+        ":answer",
+        ":p01_lib",
+        "@abseil-cpp//absl/log:absl_check",
+    ],
+)

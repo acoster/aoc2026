@@ -1,0 +1,10 @@
+directories:
+  cpp
+
+derive_targets_from_directories: false
+
+targets:
+  //cpp/...
+
+build_flags:
+  --compilation_mode=dbg
