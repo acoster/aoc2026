@@ -1,5 +1,5 @@
 directories:
-  cpp
+  .
 
 derive_targets_from_directories: false
 

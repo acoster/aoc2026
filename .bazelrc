@@ -2,5 +2,12 @@
 build --cxxopt=-std=c++23
 build --host_cxxopt=-std=c++23
 
+# Fail compilation when a file includes a header from a target that isn't a direct dep
+build --features=layering_check
+
 # Show test output on failures
 test --test_output=errors
+
+# Depend-on-what-you-use: bazel build --config=dwyu //...
+build:dwyu --aspects=//util:dwyu.bzl%dwyu
+build:dwyu --output_groups=dwyu
