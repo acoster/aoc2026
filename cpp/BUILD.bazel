@@ -16,7 +16,8 @@ cc_test(
     srcs = ["answer_test.cc"],
     deps = [
         ":answer",
-        "@abseil-cpp//absl/log:absl_check",
+        "@googletest//:gtest",
+        "@googletest//:gtest_main",
     ],
 )
 
@@ -62,6 +63,7 @@ cc_test(
     deps = [
         ":answer",
         ":p01_lib",
-        "@abseil-cpp//absl/log:absl_check",
+        "@googletest//:gtest",
+        "@googletest//:gtest_main",
     ],
 )
