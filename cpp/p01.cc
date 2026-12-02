@@ -1,8 +1,4 @@
-#include "cpp/p01.h"
-
 #include <algorithm>
-#include <cstddef>
-#include <cstdint>
 #include <span>
 #include <string>
 #include <vector>
@@ -10,10 +6,12 @@
 #include "absl/container/flat_hash_map.h"
 #include "absl/log/absl_check.h"
 #include "absl/strings/numbers.h"
+#include "cpp/registry.h"
+#include "absl/status/statusor.h"
 
-namespace aoc2026::p01 {
-
-Answer Solve(std::span<const std::string> lines) {
+namespace aoc2026 {
+namespace {
+absl::StatusOr<Answer> Solve(std::span<const std::string> lines) {
   struct Entry {
     int64_t value = 0;
     int64_t count = 0;
@@ -58,4 +56,6 @@ Answer Solve(std::span<const std::string> lines) {
   return Answer{.part_one = part_one, .part_two = part_two};
 }
 
+const auto kDontCare = RegisterSolver(1, &Solve);
+}  // namespace
 }  // namespace aoc2026::p01

@@ -38,14 +38,19 @@ cc_test(
     ],
 )
 
-cc_library(
+cc_binary(
     name = "runner",
     srcs = ["runner.cc"],
-    hdrs = ["runner.h"],
     deps = [
         ":answer",
+        ":p01_lib",
+        ":registry",
         "@abseil-cpp//absl/flags:flag",
         "@abseil-cpp//absl/flags:parse",
+        "@abseil-cpp//absl/log:absl_check",
+        "@abseil-cpp//absl/status",
+        "@abseil-cpp//absl/status:status_macros",
+        "@abseil-cpp//absl/status:statusor",
         "@abseil-cpp//absl/strings",
         "@abseil-cpp//absl/strings:str_format",
         "@abseil-cpp//absl/time",
@@ -55,22 +60,15 @@ cc_library(
 cc_library(
     name = "p01_lib",
     srcs = ["p01.cc"],
-    hdrs = ["p01.h"],
-    deps = [
+    implementation_deps = [
         ":answer",
+        ":registry",
         "@abseil-cpp//absl/container:flat_hash_map",
         "@abseil-cpp//absl/log:absl_check",
+        "@abseil-cpp//absl/status:statusor",
         "@abseil-cpp//absl/strings",
     ],
-)
-
-cc_binary(
-    name = "p01",
-    srcs = ["p01_main.cc"],
-    deps = [
-        ":p01_lib",
-        ":runner",
-    ],
+    alwayslink = True,
 )
 
 cc_test(
@@ -80,6 +78,8 @@ cc_test(
     deps = [
         ":answer",
         ":p01_lib",
+        ":registry",
+        "@abseil-cpp//absl/status:status_matchers",
         "@googletest//:gtest",
         "@googletest//:gtest_main",
     ],
