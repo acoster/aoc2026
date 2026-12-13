@@ -14,6 +14,7 @@ namespace aoc2026 {
 namespace {
 
 using ::absl_testing::IsOkAndHolds;
+using ::testing::_;
 
 std::vector<std::string> MakeInput(std::string_view input) {
   return absl::StrSplit(absl::StripAsciiWhitespace(input), "\n");
@@ -41,6 +42,19 @@ TEST(P03Test, FiveSquares) {
 #.#.#)";
 
   EXPECT_THAT(RunSolver(3, MakeInput(kInput)), IsOkAndHolds(AnswerIs(5)));
+}
+
+TEST(P03Test, FinalBoss) {
+  constexpr std::string_view kInput = R"(
+#######
+#######
+#######
+#######
+#######
+#######
+#######)";
+
+  EXPECT_THAT(RunSolver(3, MakeInput(kInput)), IsOkAndHolds(AnswerIs(_, 196)));
 }
 
 TEST(P03Test, ThirtySquares) {

@@ -123,8 +123,4 @@ aoc_solver(
     test_deps = [
         "@abseil-cpp//absl/strings",
     ],
-    deps = [
-        "@abseil-cpp//absl/container:btree",
-        "@abseil-cpp//absl/status",
-    ],
 )
