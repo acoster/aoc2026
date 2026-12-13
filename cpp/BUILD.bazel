@@ -44,6 +44,7 @@ cc_binary(
     deps = [
         ":answer",
         ":p01_lib",
+        ":p02",
         ":registry",
         "@abseil-cpp//absl/flags:flag",
         "@abseil-cpp//absl/flags:parse",
@@ -78,6 +79,35 @@ cc_test(
     deps = [
         ":answer",
         ":p01_lib",
+        ":registry",
+        "@abseil-cpp//absl/status:status_matchers",
+        "@googletest//:gtest",
+        "@googletest//:gtest_main",
+    ],
+)
+
+cc_library(
+    name = "p02",
+    srcs = ["p02.cc"],
+    implementation_deps = [
+        ":answer",
+        ":registry",
+        "@abseil-cpp//absl/container:flat_hash_map",
+        "@abseil-cpp//absl/log:absl_check",
+        "@abseil-cpp//absl/status:status_macros",
+        "@abseil-cpp//absl/status:statusor",
+        "@abseil-cpp//absl/strings",
+    ],
+    alwayslink = True,
+)
+
+cc_test(
+    name = "p02_test",
+    size = "small",
+    srcs = ["p02_test.cc"],
+    deps = [
+        ":answer",
+        ":p02",
         ":registry",
         "@abseil-cpp//absl/status:status_matchers",
         "@googletest//:gtest",

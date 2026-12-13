@@ -2,6 +2,8 @@
 build --cxxopt=-std=c++23
 build --host_cxxopt=-std=c++23
 
+build --define absl=1
+
 # Fail compilation when a file includes a header from a target that isn't a direct dep
 build --features=layering_check
 
