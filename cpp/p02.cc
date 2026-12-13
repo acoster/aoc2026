@@ -1,15 +1,17 @@
-#include <algorithm>
+#include <array>
 #include <span>
 #include <string>
+#include <string_view>
 
-#include "absl/container/flat_hash_map.h"
 #include "absl/log/absl_check.h"
+#include "absl/status/status.h"
 #include "absl/status/statusor.h"
-#include "absl/strings/numbers.h"
+#include "cpp/answer.h"
 #include "cpp/registry.h"
 
 namespace aoc2026 {
 namespace {
+
 constexpr std::string_view kCycle = "roygbv";
 
 int GetDistanceToNextStop(char current, char next) {
@@ -36,29 +38,34 @@ int ComputeDistanceForInstructions(std::string_view instructions) {
 }
 
 std::string RearrangeInstructions(std::string_view original_instructions) {
-  std::array<int, 6> counts = { 0, 0, 0, 0, 0, 0};
-  for (char c : original_instructions)
+  std::array<int, 6> counts = {0, 0, 0, 0, 0, 0};
+  for (char c : original_instructions) {
     ++counts[kCycle.find(c)];
+  }
 
   std::string order;
   order.reserve(original_instructions.size());
-  for (char c : std::string_view("rvbgyo")) { // the cycle backwards from 'r'
+  // The cycle backwards from 'r'.
+  for (char c : std::string_view("rvbgyo")) {
     order.append(counts[kCycle.find(c)], c);
   }
   return order;
 }
 
 absl::StatusOr<Answer> Solve(std::span<const std::string> lines) {
-  if (lines.empty())
-    return absl::InvalidArgumentError("");
+  if (lines.empty()) {
+    return absl::InvalidArgumentError("Input must contain at least one line.");
+  }
 
   std::string_view instructions = lines[0];
   std::string rearranged_instructions = RearrangeInstructions(instructions);
-  return Answer{.part_one = ComputeDistanceForInstructions(instructions),
-                .part_two =
-                    ComputeDistanceForInstructions(rearranged_instructions)};
+  return Answer{
+      .part_one = ComputeDistanceForInstructions(instructions),
+      .part_two = ComputeDistanceForInstructions(rearranged_instructions),
+  };
 }
 
-const auto kDontCare = RegisterSolver(2, &Solve);
-} // namespace
-} // namespace aoc2026
+REGISTER_SOLVER(2, Solve);
+
+}  // namespace
+}  // namespace aoc2026
