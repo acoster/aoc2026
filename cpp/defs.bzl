@@ -12,12 +12,12 @@ def aoc_solver(name, srcs = None, deps = None, test_srcs = None, test_deps = Non
         name: Base target name (e.g. "p01"). Creates `<name>` and `<name>_test`.
         srcs: Solver source files. Defaults to `[name + ".cc"]`.
         deps: Additional `implementation_deps` for the solver library.
-        test_srcs: Test source files. Defaults to `[name + "_test.cc"]`. Pass `[]`
-            to omit the test target.
+        test_srcs: Test source files. Defaults to `[name + "_test.cc"]` if that
+            file exists. Pass `[]` to omit the test target.
         test_deps: Additional `deps` for the test target.
     """
     srcs = [name + ".cc"] if srcs == None else srcs
-    test_srcs = [name + "_test.cc"] if test_srcs == None else test_srcs
+    test_srcs = native.glob([name + "_test.cc"], allow_empty = True) if test_srcs == None else test_srcs
 
     cc_library(
         name = name,
@@ -37,7 +37,7 @@ def aoc_solver(name, srcs = None, deps = None, test_srcs = None, test_deps = Non
             srcs = test_srcs,
             deps = _dedupe([
                 ":" + name,
-                ":answer",
+                ":answer_matchers",
                 ":registry",
                 "@abseil-cpp//absl/status:status_matchers",
                 "@googletest//:gtest",

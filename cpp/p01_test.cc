@@ -2,7 +2,7 @@
 #include <vector>
 
 #include "absl/status/status_matchers.h"
-#include "cpp/answer.h"
+#include "cpp/answer_matchers.h"
 #include "cpp/registry.h"
 #include "gmock/gmock.h"
 #include "gtest/gtest.h"
@@ -18,8 +18,7 @@ TEST(P01Test, Sample) {
       "76", "43", "78", "57", "45", "57", "76", "43", "43", "76",
   };
 
-  const Answer expected{.part_one = 186276, .part_two = 193050};
-  EXPECT_THAT(RunSolver(1, sample), IsOkAndHolds(expected));
+  EXPECT_THAT(RunSolver(1, sample), IsOkAndHolds(AnswerIs(186276, 193050)));
 }
 
 }  // namespace

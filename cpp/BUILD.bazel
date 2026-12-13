@@ -6,6 +6,7 @@ package(default_visibility = ["//visibility:public"])
 SOLVERS = [
     ":p01",
     ":p02",
+    ":p03",
 ]
 
 cc_library(
@@ -22,6 +23,30 @@ cc_test(
     srcs = ["answer_test.cc"],
     deps = [
         ":answer",
+        "@googletest//:gtest",
+        "@googletest//:gtest_main",
+    ],
+)
+
+cc_library(
+    name = "answer_matchers",
+    testonly = True,
+    hdrs = ["answer_matchers.h"],
+    deps = [
+        ":answer",
+        "@googletest//:gtest",
+    ],
+)
+
+cc_test(
+    name = "answer_matchers_test",
+    size = "small",
+    srcs = ["answer_matchers_test.cc"],
+    deps = [
+        ":answer",
+        ":answer_matchers",
+        "@abseil-cpp//absl/status:status_matchers",
+        "@abseil-cpp//absl/status:statusor",
         "@googletest//:gtest",
         "@googletest//:gtest_main",
     ],
@@ -89,6 +114,17 @@ aoc_solver(
     name = "p02",
     deps = [
         "@abseil-cpp//absl/log:absl_check",
+        "@abseil-cpp//absl/status",
+    ],
+)
+
+aoc_solver(
+    name = "p03",
+    test_deps = [
+        "@abseil-cpp//absl/strings",
+    ],
+    deps = [
+        "@abseil-cpp//absl/container:btree",
         "@abseil-cpp//absl/status",
     ],
 )
